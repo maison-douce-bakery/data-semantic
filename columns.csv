@@ -1,0 +1,1164 @@
+table_schema,table_name,ordinal_position,column_name,data_type
+bakery,allergens,1,allergen_id,bigint
+bakery,allergens,2,allergen_code,character varying
+bakery,allergens,3,allergen_name,character varying
+bakery,allergens,4,_created_at,timestamp with time zone
+bakery,allergens,5,_last_updated_at,timestamp with time zone
+bakery,allergens,6,_is_deleted,boolean
+bakery,allergens,7,_deleted_at,timestamp with time zone
+bakery,branches,1,branch_id,bigint
+bakery,branches,2,branch_code,character varying
+bakery,branches,3,branch_name,character varying
+bakery,branches,4,address,text
+bakery,branches,5,phone,character varying
+bakery,branches,6,timezone,character varying
+bakery,branches,7,opening_date,date
+bakery,branches,8,is_active,boolean
+bakery,branches,9,notes,text
+bakery,branches,10,created_at,timestamp with time zone
+bakery,branches,11,_created_at,timestamp with time zone
+bakery,branches,12,_last_updated_at,timestamp with time zone
+bakery,branches,13,_is_deleted,boolean
+bakery,branches,14,_deleted_at,timestamp with time zone
+bakery,cash_movements,1,cash_movement_id,bigint
+bakery,cash_movements,2,shift_id,bigint
+bakery,cash_movements,3,movement_type,character varying
+bakery,cash_movements,4,amount,numeric
+bakery,cash_movements,5,occurred_at,timestamp with time zone
+bakery,cash_movements,6,sale_id,bigint
+bakery,cash_movements,7,recorded_by,bigint
+bakery,cash_movements,8,description,text
+bakery,cash_movements,9,_created_at,timestamp with time zone
+bakery,cash_movements,10,_last_updated_at,timestamp with time zone
+bakery,cash_movements,11,_is_deleted,boolean
+bakery,cash_movements,12,_deleted_at,timestamp with time zone
+bakery,customers,1,customer_id,bigint
+bakery,customers,2,customer_code,character varying
+bakery,customers,3,full_name,character varying
+bakery,customers,4,phone,character varying
+bakery,customers,5,email,character varying
+bakery,customers,6,date_of_birth,date
+bakery,customers,7,joined_at,timestamp with time zone
+bakery,customers,8,marketing_consent,boolean
+bakery,customers,9,is_active,boolean
+bakery,customers,10,notes,text
+bakery,customers,11,_created_at,timestamp with time zone
+bakery,customers,12,_last_updated_at,timestamp with time zone
+bakery,customers,13,_is_deleted,boolean
+bakery,customers,14,_deleted_at,timestamp with time zone
+bakery,employees,1,employee_id,bigint
+bakery,employees,2,branch_id,bigint
+bakery,employees,3,employee_code,character varying
+bakery,employees,4,full_name,character varying
+bakery,employees,5,role_name,character varying
+bakery,employees,6,phone,character varying
+bakery,employees,7,hired_on,date
+bakery,employees,8,terminated_on,date
+bakery,employees,9,is_active,boolean
+bakery,employees,10,_created_at,timestamp with time zone
+bakery,employees,11,_last_updated_at,timestamp with time zone
+bakery,employees,12,_is_deleted,boolean
+bakery,employees,13,_deleted_at,timestamp with time zone
+bakery,goods_receipt_items,1,goods_receipt_item_id,bigint
+bakery,goods_receipt_items,2,goods_receipt_id,bigint
+bakery,goods_receipt_items,3,purchase_order_item_id,bigint
+bakery,goods_receipt_items,4,stock_item_id,bigint
+bakery,goods_receipt_items,5,inventory_lot_id,bigint
+bakery,goods_receipt_items,6,received_quantity,numeric
+bakery,goods_receipt_items,7,uom_id,bigint
+bakery,goods_receipt_items,8,actual_unit_cost,numeric
+bakery,goods_receipt_items,9,notes,text
+bakery,goods_receipt_items,10,_created_at,timestamp with time zone
+bakery,goods_receipt_items,11,_last_updated_at,timestamp with time zone
+bakery,goods_receipt_items,12,_is_deleted,boolean
+bakery,goods_receipt_items,13,_deleted_at,timestamp with time zone
+bakery,goods_receipts,1,goods_receipt_id,bigint
+bakery,goods_receipts,2,receipt_number,character varying
+bakery,goods_receipts,3,purchase_order_id,bigint
+bakery,goods_receipts,4,supplier_id,bigint
+bakery,goods_receipts,5,branch_id,bigint
+bakery,goods_receipts,6,received_at,timestamp with time zone
+bakery,goods_receipts,7,received_by,bigint
+bakery,goods_receipts,8,supplier_invoice_number,character varying
+bakery,goods_receipts,9,notes,text
+bakery,goods_receipts,10,_created_at,timestamp with time zone
+bakery,goods_receipts,11,_last_updated_at,timestamp with time zone
+bakery,goods_receipts,12,_is_deleted,boolean
+bakery,goods_receipts,13,_deleted_at,timestamp with time zone
+bakery,inventory_lots,1,inventory_lot_id,bigint
+bakery,inventory_lots,2,stock_item_id,bigint
+bakery,inventory_lots,3,lot_code,character varying
+bakery,inventory_lots,4,supplier_lot_code,character varying
+bakery,inventory_lots,5,goods_receipt_id,bigint
+bakery,inventory_lots,6,manufactured_at,date
+bakery,inventory_lots,7,received_at,date
+bakery,inventory_lots,8,expires_at,date
+bakery,inventory_lots,9,unit_cost,numeric
+bakery,inventory_lots,10,notes,text
+bakery,inventory_lots,11,_created_at,timestamp with time zone
+bakery,inventory_lots,12,_last_updated_at,timestamp with time zone
+bakery,inventory_lots,13,_is_deleted,boolean
+bakery,inventory_lots,14,_deleted_at,timestamp with time zone
+bakery,loyalty_transactions,1,loyalty_transaction_id,bigint
+bakery,loyalty_transactions,2,customer_id,bigint
+bakery,loyalty_transactions,3,sale_id,bigint
+bakery,loyalty_transactions,4,transaction_type,character varying
+bakery,loyalty_transactions,5,points_delta,integer
+bakery,loyalty_transactions,6,occurred_at,timestamp with time zone
+bakery,loyalty_transactions,7,idempotency_key,character varying
+bakery,loyalty_transactions,8,notes,text
+bakery,loyalty_transactions,9,_created_at,timestamp with time zone
+bakery,loyalty_transactions,10,_last_updated_at,timestamp with time zone
+bakery,loyalty_transactions,11,_is_deleted,boolean
+bakery,loyalty_transactions,12,_deleted_at,timestamp with time zone
+bakery,payments,1,payment_id,bigint
+bakery,payments,2,sale_id,bigint
+bakery,payments,3,payment_method,character varying
+bakery,payments,4,amount,numeric
+bakery,payments,5,currency_code,character
+bakery,payments,6,status,character varying
+bakery,payments,7,paid_at,timestamp with time zone
+bakery,payments,8,provider_reference,character varying
+bakery,payments,9,notes,text
+bakery,payments,10,_created_at,timestamp with time zone
+bakery,payments,11,_last_updated_at,timestamp with time zone
+bakery,payments,12,_is_deleted,boolean
+bakery,payments,13,_deleted_at,timestamp with time zone
+bakery,product_allergens,1,product_id,bigint
+bakery,product_allergens,2,allergen_id,bigint
+bakery,product_allergens,3,is_confirmed,boolean
+bakery,product_allergens,4,notes,text
+bakery,product_allergens,5,_created_at,timestamp with time zone
+bakery,product_allergens,6,_last_updated_at,timestamp with time zone
+bakery,product_allergens,7,_is_deleted,boolean
+bakery,product_allergens,8,_deleted_at,timestamp with time zone
+bakery,product_categories,1,category_id,bigint
+bakery,product_categories,2,category_code,character varying
+bakery,product_categories,3,category_name,character varying
+bakery,product_categories,4,parent_category_id,bigint
+bakery,product_categories,5,description,text
+bakery,product_categories,6,is_active,boolean
+bakery,product_categories,7,_created_at,timestamp with time zone
+bakery,product_categories,8,_last_updated_at,timestamp with time zone
+bakery,product_categories,9,_is_deleted,boolean
+bakery,product_categories,10,_deleted_at,timestamp with time zone
+bakery,production_batches,1,production_batch_id,bigint
+bakery,production_batches,2,batch_number,character varying
+bakery,production_batches,3,branch_id,bigint
+bakery,production_batches,4,product_id,bigint
+bakery,production_batches,5,recipe_id,bigint
+bakery,production_batches,6,planned_quantity,numeric
+bakery,production_batches,7,produced_quantity,numeric
+bakery,production_batches,8,uom_id,bigint
+bakery,production_batches,9,status,character varying
+bakery,production_batches,10,started_at,timestamp with time zone
+bakery,production_batches,11,completed_at,timestamp with time zone
+bakery,production_batches,12,produced_by,bigint
+bakery,production_batches,13,notes,text
+bakery,production_batches,14,_created_at,timestamp with time zone
+bakery,production_batches,15,_last_updated_at,timestamp with time zone
+bakery,production_batches,16,_is_deleted,boolean
+bakery,production_batches,17,_deleted_at,timestamp with time zone
+bakery,production_consumptions,1,production_consumption_id,bigint
+bakery,production_consumptions,2,production_batch_id,bigint
+bakery,production_consumptions,3,stock_item_id,bigint
+bakery,production_consumptions,4,inventory_lot_id,bigint
+bakery,production_consumptions,5,quantity_used,numeric
+bakery,production_consumptions,6,uom_id,bigint
+bakery,production_consumptions,7,unit_cost,numeric
+bakery,production_consumptions,8,notes,text
+bakery,production_consumptions,9,_created_at,timestamp with time zone
+bakery,production_consumptions,10,_last_updated_at,timestamp with time zone
+bakery,production_consumptions,11,_is_deleted,boolean
+bakery,production_consumptions,12,_deleted_at,timestamp with time zone
+bakery,products,1,product_id,bigint
+bakery,products,2,sku,character varying
+bakery,products,3,product_name,character varying
+bakery,products,4,category_id,bigint
+bakery,products,5,product_type,character varying
+bakery,products,6,sell_uom_id,bigint
+bakery,products,7,stock_item_id,bigint
+bakery,products,8,description,text
+bakery,products,9,ingredient_summary,text
+bakery,products,10,unit_price,numeric
+bakery,products,11,is_active,boolean
+bakery,products,12,available_from,date
+bakery,products,13,available_to,date
+bakery,products,14,created_at,timestamp with time zone
+bakery,products,15,_created_at,timestamp with time zone
+bakery,products,16,_last_updated_at,timestamp with time zone
+bakery,products,17,_is_deleted,boolean
+bakery,products,18,_deleted_at,timestamp with time zone
+bakery,promotion_products,1,promotion_id,bigint
+bakery,promotion_products,2,product_id,bigint
+bakery,promotion_products,3,_created_at,timestamp with time zone
+bakery,promotion_products,4,_last_updated_at,timestamp with time zone
+bakery,promotion_products,5,_is_deleted,boolean
+bakery,promotion_products,6,_deleted_at,timestamp with time zone
+bakery,promotions,1,promotion_id,bigint
+bakery,promotions,2,promotion_code,character varying
+bakery,promotions,3,promotion_name,character varying
+bakery,promotions,4,promotion_type,character varying
+bakery,promotions,5,discount_value,numeric
+bakery,promotions,6,minimum_order_amount,numeric
+bakery,promotions,7,starts_at,timestamp with time zone
+bakery,promotions,8,ends_at,timestamp with time zone
+bakery,promotions,9,max_uses,integer
+bakery,promotions,10,is_active,boolean
+bakery,promotions,11,_created_at,timestamp with time zone
+bakery,promotions,12,_last_updated_at,timestamp with time zone
+bakery,promotions,13,_is_deleted,boolean
+bakery,promotions,14,_deleted_at,timestamp with time zone
+bakery,purchase_order_items,1,purchase_order_item_id,bigint
+bakery,purchase_order_items,2,purchase_order_id,bigint
+bakery,purchase_order_items,3,stock_item_id,bigint
+bakery,purchase_order_items,4,ordered_quantity,numeric
+bakery,purchase_order_items,5,uom_id,bigint
+bakery,purchase_order_items,6,expected_unit_cost,numeric
+bakery,purchase_order_items,7,notes,text
+bakery,purchase_order_items,8,_created_at,timestamp with time zone
+bakery,purchase_order_items,9,_last_updated_at,timestamp with time zone
+bakery,purchase_order_items,10,_is_deleted,boolean
+bakery,purchase_order_items,11,_deleted_at,timestamp with time zone
+bakery,purchase_orders,1,purchase_order_id,bigint
+bakery,purchase_orders,2,po_number,character varying
+bakery,purchase_orders,3,supplier_id,bigint
+bakery,purchase_orders,4,branch_id,bigint
+bakery,purchase_orders,5,ordered_at,timestamp with time zone
+bakery,purchase_orders,6,expected_at,timestamp with time zone
+bakery,purchase_orders,7,status,character varying
+bakery,purchase_orders,8,currency_code,character
+bakery,purchase_orders,9,notes,text
+bakery,purchase_orders,10,created_by,bigint
+bakery,purchase_orders,11,_created_at,timestamp with time zone
+bakery,purchase_orders,12,_last_updated_at,timestamp with time zone
+bakery,purchase_orders,13,_is_deleted,boolean
+bakery,purchase_orders,14,_deleted_at,timestamp with time zone
+bakery,recipe_items,1,recipe_item_id,bigint
+bakery,recipe_items,2,recipe_id,bigint
+bakery,recipe_items,3,stock_item_id,bigint
+bakery,recipe_items,4,quantity,numeric
+bakery,recipe_items,5,uom_id,bigint
+bakery,recipe_items,6,is_optional,boolean
+bakery,recipe_items,7,notes,text
+bakery,recipe_items,8,_created_at,timestamp with time zone
+bakery,recipe_items,9,_last_updated_at,timestamp with time zone
+bakery,recipe_items,10,_is_deleted,boolean
+bakery,recipe_items,11,_deleted_at,timestamp with time zone
+bakery,recipes,1,recipe_id,bigint
+bakery,recipes,2,product_id,bigint
+bakery,recipes,3,recipe_version,character varying
+bakery,recipes,4,yield_quantity,numeric
+bakery,recipes,5,yield_uom_id,bigint
+bakery,recipes,6,effective_from,date
+bakery,recipes,7,effective_to,date
+bakery,recipes,8,instructions,text
+bakery,recipes,9,is_active,boolean
+bakery,recipes,10,_created_at,timestamp with time zone
+bakery,recipes,11,_last_updated_at,timestamp with time zone
+bakery,recipes,12,_is_deleted,boolean
+bakery,recipes,13,_deleted_at,timestamp with time zone
+bakery,return_items,1,return_item_id,bigint
+bakery,return_items,2,return_id,bigint
+bakery,return_items,3,sale_item_id,bigint
+bakery,return_items,4,quantity,numeric
+bakery,return_items,5,restockable,boolean
+bakery,return_items,6,refund_amount,numeric
+bakery,return_items,7,notes,text
+bakery,return_items,8,_created_at,timestamp with time zone
+bakery,return_items,9,_last_updated_at,timestamp with time zone
+bakery,return_items,10,_is_deleted,boolean
+bakery,return_items,11,_deleted_at,timestamp with time zone
+bakery,returns,1,return_id,bigint
+bakery,returns,2,return_number,character varying
+bakery,returns,3,sale_id,bigint
+bakery,returns,4,processed_by,bigint
+bakery,returns,5,returned_at,timestamp with time zone
+bakery,returns,6,reason,text
+bakery,returns,7,status,character varying
+bakery,returns,8,refund_total,numeric
+bakery,returns,9,_created_at,timestamp with time zone
+bakery,returns,10,_last_updated_at,timestamp with time zone
+bakery,returns,11,_is_deleted,boolean
+bakery,returns,12,_deleted_at,timestamp with time zone
+bakery,sale_items,1,sale_item_id,bigint
+bakery,sale_items,2,sale_id,bigint
+bakery,sale_items,3,product_id,bigint
+bakery,sale_items,4,quantity,numeric
+bakery,sale_items,5,uom_id,bigint
+bakery,sale_items,6,product_name_snapshot,character varying
+bakery,sale_items,7,unit_price,numeric
+bakery,sale_items,8,discount_amount,numeric
+bakery,sale_items,9,line_total,numeric
+bakery,sale_items,10,notes,text
+bakery,sale_items,11,_created_at,timestamp with time zone
+bakery,sale_items,12,_last_updated_at,timestamp with time zone
+bakery,sale_items,13,_is_deleted,boolean
+bakery,sale_items,14,_deleted_at,timestamp with time zone
+bakery,sale_promotions,1,sale_promotion_id,bigint
+bakery,sale_promotions,2,sale_id,bigint
+bakery,sale_promotions,3,promotion_id,bigint
+bakery,sale_promotions,4,discount_amount,numeric
+bakery,sale_promotions,5,coupon_code,character varying
+bakery,sale_promotions,6,applied_at,timestamp with time zone
+bakery,sale_promotions,7,_created_at,timestamp with time zone
+bakery,sale_promotions,8,_last_updated_at,timestamp with time zone
+bakery,sale_promotions,9,_is_deleted,boolean
+bakery,sale_promotions,10,_deleted_at,timestamp with time zone
+bakery,sales,1,sale_id,bigint
+bakery,sales,2,receipt_number,character varying
+bakery,sales,3,branch_id,bigint
+bakery,sales,4,customer_id,bigint
+bakery,sales,5,cashier_id,bigint
+bakery,sales,6,channel,character varying
+bakery,sales,7,status,character varying
+bakery,sales,8,opened_at,timestamp with time zone
+bakery,sales,9,completed_at,timestamp with time zone
+bakery,sales,10,subtotal,numeric
+bakery,sales,11,discount_total,numeric
+bakery,sales,12,tax_total,numeric
+bakery,sales,13,total_amount,numeric
+bakery,sales,14,idempotency_key,character varying
+bakery,sales,15,notes,text
+bakery,sales,16,_created_at,timestamp with time zone
+bakery,sales,17,_last_updated_at,timestamp with time zone
+bakery,sales,18,_is_deleted,boolean
+bakery,sales,19,_deleted_at,timestamp with time zone
+bakery,shifts,1,shift_id,bigint
+bakery,shifts,2,branch_id,bigint
+bakery,shifts,3,employee_id,bigint
+bakery,shifts,4,shift_code,character varying
+bakery,shifts,5,opened_at,timestamp with time zone
+bakery,shifts,6,closed_at,timestamp with time zone
+bakery,shifts,7,opening_cash,numeric
+bakery,shifts,8,counted_cash,numeric
+bakery,shifts,9,status,character varying
+bakery,shifts,10,notes,text
+bakery,shifts,11,_created_at,timestamp with time zone
+bakery,shifts,12,_last_updated_at,timestamp with time zone
+bakery,shifts,13,_is_deleted,boolean
+bakery,shifts,14,_deleted_at,timestamp with time zone
+bakery,simulation_runs,1,simulation_run_id,bigint
+bakery,simulation_runs,2,run_key,character varying
+bakery,simulation_runs,3,business_date,date
+bakery,simulation_runs,4,random_seed,bigint
+bakery,simulation_runs,5,status,character varying
+bakery,simulation_runs,6,started_at,timestamp with time zone
+bakery,simulation_runs,7,finished_at,timestamp with time zone
+bakery,simulation_runs,8,records_created,integer
+bakery,simulation_runs,9,error_message,text
+bakery,simulation_runs,10,notes,text
+bakery,stock_items,1,stock_item_id,bigint
+bakery,stock_items,2,stock_item_code,character varying
+bakery,stock_items,3,stock_item_name,character varying
+bakery,stock_items,4,item_type,character varying
+bakery,stock_items,5,base_uom_id,bigint
+bakery,stock_items,6,track_lot,boolean
+bakery,stock_items,7,track_expiry,boolean
+bakery,stock_items,8,reorder_level,numeric
+bakery,stock_items,9,is_active,boolean
+bakery,stock_items,10,notes,text
+bakery,stock_items,11,_created_at,timestamp with time zone
+bakery,stock_items,12,_last_updated_at,timestamp with time zone
+bakery,stock_items,13,_is_deleted,boolean
+bakery,stock_items,14,_deleted_at,timestamp with time zone
+bakery,stock_movements,1,stock_movement_id,bigint
+bakery,stock_movements,2,branch_id,bigint
+bakery,stock_movements,3,stock_item_id,bigint
+bakery,stock_movements,4,inventory_lot_id,bigint
+bakery,stock_movements,5,movement_type,character varying
+bakery,stock_movements,6,quantity_delta,numeric
+bakery,stock_movements,7,uom_id,bigint
+bakery,stock_movements,8,unit_cost,numeric
+bakery,stock_movements,9,occurred_at,timestamp with time zone
+bakery,stock_movements,10,source_type,character varying
+bakery,stock_movements,11,source_id,bigint
+bakery,stock_movements,12,idempotency_key,character varying
+bakery,stock_movements,13,created_by,bigint
+bakery,stock_movements,14,notes,text
+bakery,stock_movements,15,_created_at,timestamp with time zone
+bakery,stock_movements,16,_last_updated_at,timestamp with time zone
+bakery,stock_movements,17,_is_deleted,boolean
+bakery,stock_movements,18,_deleted_at,timestamp with time zone
+bakery,supplier_products,1,supplier_product_id,bigint
+bakery,supplier_products,2,supplier_id,bigint
+bakery,supplier_products,3,stock_item_id,bigint
+bakery,supplier_products,4,supplier_sku,character varying
+bakery,supplier_products,5,brand_name,character varying
+bakery,supplier_products,6,purchase_uom_id,bigint
+bakery,supplier_products,7,pack_size,numeric
+bakery,supplier_products,8,pack_uom_id,bigint
+bakery,supplier_products,9,last_known_unit_cost,numeric
+bakery,supplier_products,10,currency_code,character
+bakery,supplier_products,11,is_active,boolean
+bakery,supplier_products,12,notes,text
+bakery,supplier_products,13,_created_at,timestamp with time zone
+bakery,supplier_products,14,_last_updated_at,timestamp with time zone
+bakery,supplier_products,15,_is_deleted,boolean
+bakery,supplier_products,16,_deleted_at,timestamp with time zone
+bakery,suppliers,1,supplier_id,bigint
+bakery,suppliers,2,supplier_code,character varying
+bakery,suppliers,3,supplier_name,character varying
+bakery,suppliers,4,supplier_type,character varying
+bakery,suppliers,5,country_code,character
+bakery,suppliers,6,website,text
+bakery,suppliers,7,phone,character varying
+bakery,suppliers,8,email,character varying
+bakery,suppliers,9,address,text
+bakery,suppliers,10,is_active,boolean
+bakery,suppliers,11,notes,text
+bakery,suppliers,12,_created_at,timestamp with time zone
+bakery,suppliers,13,_last_updated_at,timestamp with time zone
+bakery,suppliers,14,_is_deleted,boolean
+bakery,suppliers,15,_deleted_at,timestamp with time zone
+bakery,units_of_measure,1,uom_id,bigint
+bakery,units_of_measure,2,uom_code,character varying
+bakery,units_of_measure,3,uom_name,character varying
+bakery,units_of_measure,4,dimension,character varying
+bakery,units_of_measure,5,is_base_unit,boolean
+bakery,units_of_measure,6,_created_at,timestamp with time zone
+bakery,units_of_measure,7,_last_updated_at,timestamp with time zone
+bakery,units_of_measure,8,_is_deleted,boolean
+bakery,units_of_measure,9,_deleted_at,timestamp with time zone
+bakery,waste_records,1,waste_record_id,bigint
+bakery,waste_records,2,branch_id,bigint
+bakery,waste_records,3,stock_item_id,bigint
+bakery,waste_records,4,inventory_lot_id,bigint
+bakery,waste_records,5,quantity,numeric
+bakery,waste_records,6,uom_id,bigint
+bakery,waste_records,7,reason_code,character varying
+bakery,waste_records,8,recorded_at,timestamp with time zone
+bakery,waste_records,9,recorded_by,bigint
+bakery,waste_records,10,notes,text
+bakery,waste_records,11,_created_at,timestamp with time zone
+bakery,waste_records,12,_last_updated_at,timestamp with time zone
+bakery,waste_records,13,_is_deleted,boolean
+bakery,waste_records,14,_deleted_at,timestamp with time zone
+marts,bridge_recipe_items,1,recipe_item_sk,text
+marts,bridge_recipe_items,2,recipe_item_id,bigint
+marts,bridge_recipe_items,3,recipe_sk,text
+marts,bridge_recipe_items,4,recipe_id,bigint
+marts,bridge_recipe_items,5,product_id,bigint
+marts,bridge_recipe_items,6,stock_item_sk,text
+marts,bridge_recipe_items,7,stock_item_id,bigint
+marts,bridge_recipe_items,8,quantity_per_standard_batch,numeric
+marts,bridge_recipe_items,9,uom_sk,text
+marts,bridge_recipe_items,10,uom_id,bigint
+marts,bridge_recipe_items,11,standard_output_quantity,numeric
+marts,bridge_recipe_items,12,standard_output_uom_id,bigint
+marts,bridge_recipe_items,13,quantity_per_output_unit,numeric
+marts,bridge_recipe_items,14,is_optional,boolean
+marts,dim_allergens,1,allergen_sk,text
+marts,dim_allergens,2,allergen_id,bigint
+marts,dim_allergens,3,allergen_code,character varying
+marts,dim_allergens,4,allergen_name,character varying
+marts,dim_allergens,5,is_deleted,boolean
+marts,dim_branches,1,branch_sk,text
+marts,dim_branches,2,branch_id,bigint
+marts,dim_branches,3,branch_code,character varying
+marts,dim_branches,4,branch_name,character varying
+marts,dim_branches,5,address,text
+marts,dim_branches,6,phone,character varying
+marts,dim_branches,7,timezone,character varying
+marts,dim_branches,8,opening_date,date
+marts,dim_branches,9,is_active,boolean
+marts,dim_branches,10,is_deleted,boolean
+marts,dim_customers,1,customer_sk,text
+marts,dim_customers,2,customer_id,bigint
+marts,dim_customers,3,customer_code,character varying
+marts,dim_customers,4,full_name,character varying
+marts,dim_customers,5,phone,character varying
+marts,dim_customers,6,email,character varying
+marts,dim_customers,7,date_of_birth,date
+marts,dim_customers,8,joined_at,timestamp with time zone
+marts,dim_customers,9,marketing_consent,boolean
+marts,dim_customers,10,is_active,boolean
+marts,dim_customers,11,notes,text
+marts,dim_customers,12,valid_from,timestamp with time zone
+marts,dim_customers,13,valid_to,timestamp with time zone
+marts,dim_customers,14,is_current,boolean
+marts,dim_customers,15,is_deleted,boolean
+marts,dim_date,1,date_day,date
+marts,dim_date,2,date_sk,integer
+marts,dim_date,3,year,integer
+marts,dim_date,4,quarter,integer
+marts,dim_date,5,month,integer
+marts,dim_date,6,month_name,text
+marts,dim_date,7,iso_year,integer
+marts,dim_date,8,iso_week,integer
+marts,dim_date,9,day_of_week,integer
+marts,dim_date,10,day_name,text
+marts,dim_date,11,is_weekend,boolean
+marts,dim_date,12,is_holiday,boolean
+marts,dim_date,13,holiday_name,text
+marts,dim_date,14,date_type,text
+marts,dim_employees,1,employee_sk,text
+marts,dim_employees,2,employee_id,bigint
+marts,dim_employees,3,branch_id,bigint
+marts,dim_employees,4,employee_code,character varying
+marts,dim_employees,5,full_name,character varying
+marts,dim_employees,6,role_name,character varying
+marts,dim_employees,7,phone,character varying
+marts,dim_employees,8,hired_on,date
+marts,dim_employees,9,terminated_on,date
+marts,dim_employees,10,is_active,boolean
+marts,dim_employees,11,valid_from,timestamp with time zone
+marts,dim_employees,12,valid_to,timestamp with time zone
+marts,dim_employees,13,is_current,boolean
+marts,dim_employees,14,is_deleted,boolean
+marts,dim_inventory_lots,1,inventory_lot_sk,text
+marts,dim_inventory_lots,2,inventory_lot_id,bigint
+marts,dim_inventory_lots,3,stock_item_sk,text
+marts,dim_inventory_lots,4,stock_item_id,bigint
+marts,dim_inventory_lots,5,lot_code,character varying
+marts,dim_inventory_lots,6,supplier_lot_code,character varying
+marts,dim_inventory_lots,7,goods_receipt_id,bigint
+marts,dim_inventory_lots,8,manufactured_date,date
+marts,dim_inventory_lots,9,received_date,date
+marts,dim_inventory_lots,10,expiry_date,date
+marts,dim_inventory_lots,11,has_expiry,boolean
+marts,dim_inventory_lots,12,unit_cost,numeric
+marts,dim_inventory_lots,13,has_unknown_cost,boolean
+marts,dim_inventory_lots,14,lot_source,text
+marts,dim_inventory_lots,15,is_deleted,boolean
+marts,dim_products,1,product_sk,text
+marts,dim_products,2,product_id,bigint
+marts,dim_products,3,sku,character varying
+marts,dim_products,4,product_name,character varying
+marts,dim_products,5,product_type,character varying
+marts,dim_products,6,category_id,bigint
+marts,dim_products,7,category_code,character varying
+marts,dim_products,8,category_name,character varying
+marts,dim_products,9,parent_category_name,character varying
+marts,dim_products,10,sell_uom_id,bigint
+marts,dim_products,11,sell_uom_code,character varying
+marts,dim_products,12,sell_uom_name,character varying
+marts,dim_products,13,stock_item_id,bigint
+marts,dim_products,14,description,text
+marts,dim_products,15,ingredient_summary,text
+marts,dim_products,16,unit_price,numeric
+marts,dim_products,17,is_active,boolean
+marts,dim_products,18,available_from,date
+marts,dim_products,19,available_to,date
+marts,dim_products,20,valid_from,timestamp with time zone
+marts,dim_products,21,valid_to,timestamp with time zone
+marts,dim_products,22,is_current,boolean
+marts,dim_products,23,is_deleted,boolean
+marts,dim_promotions,1,promotion_sk,text
+marts,dim_promotions,2,promotion_id,bigint
+marts,dim_promotions,3,promotion_code,character varying
+marts,dim_promotions,4,promotion_name,character varying
+marts,dim_promotions,5,promotion_type,character varying
+marts,dim_promotions,6,discount_value,numeric
+marts,dim_promotions,7,minimum_order_amount,numeric
+marts,dim_promotions,8,effective_from,timestamp with time zone
+marts,dim_promotions,9,effective_to,timestamp with time zone
+marts,dim_promotions,10,max_uses,integer
+marts,dim_promotions,11,is_active,boolean
+marts,dim_promotions,12,is_deleted,boolean
+marts,dim_recipes,1,recipe_sk,text
+marts,dim_recipes,2,recipe_id,bigint
+marts,dim_recipes,3,product_id,bigint
+marts,dim_recipes,4,product_sku,character varying
+marts,dim_recipes,5,product_name,character varying
+marts,dim_recipes,6,recipe_version,character varying
+marts,dim_recipes,7,standard_output_quantity,numeric
+marts,dim_recipes,8,standard_output_uom_sk,text
+marts,dim_recipes,9,standard_output_uom_id,bigint
+marts,dim_recipes,10,effective_from,date
+marts,dim_recipes,11,effective_to,date
+marts,dim_recipes,12,has_overlap,boolean
+marts,dim_recipes,13,is_active,boolean
+marts,dim_recipes,14,is_deleted,boolean
+marts,dim_stock_items,1,stock_item_sk,text
+marts,dim_stock_items,2,stock_item_id,bigint
+marts,dim_stock_items,3,stock_item_code,character varying
+marts,dim_stock_items,4,stock_item_name,character varying
+marts,dim_stock_items,5,item_type,character varying
+marts,dim_stock_items,6,base_uom_id,bigint
+marts,dim_stock_items,7,base_uom_code,character varying
+marts,dim_stock_items,8,base_uom_name,character varying
+marts,dim_stock_items,9,track_lot,boolean
+marts,dim_stock_items,10,track_expiry,boolean
+marts,dim_stock_items,11,reorder_level_quantity,numeric
+marts,dim_stock_items,12,is_active,boolean
+marts,dim_stock_items,13,is_deleted,boolean
+marts,dim_suppliers,1,supplier_sk,text
+marts,dim_suppliers,2,supplier_id,bigint
+marts,dim_suppliers,3,supplier_code,character varying
+marts,dim_suppliers,4,supplier_name,character varying
+marts,dim_suppliers,5,supplier_type,character varying
+marts,dim_suppliers,6,country_code,character
+marts,dim_suppliers,7,website,text
+marts,dim_suppliers,8,phone,character varying
+marts,dim_suppliers,9,email,character varying
+marts,dim_suppliers,10,address,text
+marts,dim_suppliers,11,is_active,boolean
+marts,dim_suppliers,12,is_deleted,boolean
+marts,dim_units_of_measure,1,uom_sk,text
+marts,dim_units_of_measure,2,uom_id,bigint
+marts,dim_units_of_measure,3,uom_code,character varying
+marts,dim_units_of_measure,4,uom_name,character varying
+marts,dim_units_of_measure,5,dimension,character varying
+marts,dim_units_of_measure,6,is_base_unit,boolean
+marts,dim_units_of_measure,7,is_deleted,boolean
+marts,fct_cash_movements,1,cash_movement_id,bigint
+marts,fct_cash_movements,2,shift_id,bigint
+marts,fct_cash_movements,3,branch_sk,text
+marts,fct_cash_movements,4,branch_id,bigint
+marts,fct_cash_movements,5,recorded_by_employee_sk,text
+marts,fct_cash_movements,6,recorded_by_employee_id,bigint
+marts,fct_cash_movements,7,movement_type,character varying
+marts,fct_cash_movements,8,direction,text
+marts,fct_cash_movements,9,amount,numeric
+marts,fct_cash_movements,10,signed_amount,numeric
+marts,fct_cash_movements,11,occurred_at,timestamp with time zone
+marts,fct_cash_movements,12,date_sk,integer
+marts,fct_cash_movements,13,business_date,date
+marts,fct_cash_movements,14,sale_id,bigint
+marts,fct_cash_movements,15,has_sale_link,boolean
+marts,fct_cash_movements,16,is_refund,boolean
+marts,fct_cash_movements,17,description,text
+marts,fct_goods_receipt_lines,1,goods_receipt_item_id,bigint
+marts,fct_goods_receipt_lines,2,goods_receipt_id,bigint
+marts,fct_goods_receipt_lines,3,receipt_number,character varying
+marts,fct_goods_receipt_lines,4,supplier_invoice_number,character varying
+marts,fct_goods_receipt_lines,5,supplier_sk,text
+marts,fct_goods_receipt_lines,6,supplier_id,bigint
+marts,fct_goods_receipt_lines,7,branch_sk,text
+marts,fct_goods_receipt_lines,8,branch_id,bigint
+marts,fct_goods_receipt_lines,9,received_by_employee_sk,text
+marts,fct_goods_receipt_lines,10,received_by_employee_id,bigint
+marts,fct_goods_receipt_lines,11,stock_item_sk,text
+marts,fct_goods_receipt_lines,12,stock_item_id,bigint
+marts,fct_goods_receipt_lines,13,uom_sk,text
+marts,fct_goods_receipt_lines,14,uom_id,bigint
+marts,fct_goods_receipt_lines,15,inventory_lot_id,bigint
+marts,fct_goods_receipt_lines,16,date_sk,integer
+marts,fct_goods_receipt_lines,17,received_at,timestamp with time zone
+marts,fct_goods_receipt_lines,18,business_date,date
+marts,fct_goods_receipt_lines,19,received_quantity,numeric
+marts,fct_goods_receipt_lines,20,actual_unit_cost,numeric
+marts,fct_goods_receipt_lines,21,actual_line_value,numeric
+marts,fct_goods_receipt_lines,22,is_actual_price_known,boolean
+marts,fct_goods_receipt_lines,23,purchase_order_id,bigint
+marts,fct_goods_receipt_lines,24,po_number,character varying
+marts,fct_goods_receipt_lines,25,purchase_order_item_id,bigint
+marts,fct_goods_receipt_lines,26,is_linked_to_po,boolean
+marts,fct_goods_receipt_lines,27,is_linked_to_po_line,boolean
+marts,fct_goods_receipt_lines,28,units_match_po_line,boolean
+marts,fct_goods_receipt_lines,29,expected_unit_cost,numeric
+marts,fct_goods_receipt_lines,30,unit_cost_variance_amount,numeric
+marts,fct_loyalty_transactions,1,loyalty_transaction_id,bigint
+marts,fct_loyalty_transactions,2,customer_sk,text
+marts,fct_loyalty_transactions,3,customer_id,bigint
+marts,fct_loyalty_transactions,4,sale_id,bigint
+marts,fct_loyalty_transactions,5,date_sk,integer
+marts,fct_loyalty_transactions,6,business_date,date
+marts,fct_loyalty_transactions,7,occurred_at,timestamp with time zone
+marts,fct_loyalty_transactions,8,transaction_type,character varying
+marts,fct_loyalty_transactions,9,points_delta,integer
+marts,fct_loyalty_transactions,10,points_balance_after,bigint
+marts,fct_payments,1,payment_id,bigint
+marts,fct_payments,2,sale_id,bigint
+marts,fct_payments,3,branch_sk,text
+marts,fct_payments,4,branch_id,bigint
+marts,fct_payments,5,customer_sk,text
+marts,fct_payments,6,customer_id,bigint
+marts,fct_payments,7,date_sk,integer
+marts,fct_payments,8,business_date,date
+marts,fct_payments,9,paid_at,timestamp with time zone
+marts,fct_payments,10,sale_date_sk,integer
+marts,fct_payments,11,sale_date,date
+marts,fct_payments,12,sale_status,character varying
+marts,fct_payments,13,is_sold,boolean
+marts,fct_payments,14,payment_method,character varying
+marts,fct_payments,15,payment_status,character varying
+marts,fct_payments,16,is_collected,boolean
+marts,fct_payments,17,currency_code,character
+marts,fct_payments,18,payment_amount,numeric
+marts,fct_payments,19,collected_amount,numeric
+marts,fct_payments,20,provider_reference,character varying
+marts,fct_production_batches,1,production_batch_id,bigint
+marts,fct_production_batches,2,batch_number,character varying
+marts,fct_production_batches,3,branch_sk,text
+marts,fct_production_batches,4,branch_id,bigint
+marts,fct_production_batches,5,product_sk,text
+marts,fct_production_batches,6,product_id,bigint
+marts,fct_production_batches,7,recipe_sk,text
+marts,fct_production_batches,8,recipe_id,bigint
+marts,fct_production_batches,9,effective_recipe_sk,text
+marts,fct_production_batches,10,effective_recipe_id,bigint
+marts,fct_production_batches,11,uses_effective_recipe,boolean
+marts,fct_production_batches,12,uom_sk,text
+marts,fct_production_batches,13,uom_id,bigint
+marts,fct_production_batches,14,employee_sk,text
+marts,fct_production_batches,15,employee_id,bigint
+marts,fct_production_batches,16,date_sk,integer
+marts,fct_production_batches,17,business_date,date
+marts,fct_production_batches,18,status,character varying
+marts,fct_production_batches,19,started_at,timestamp with time zone
+marts,fct_production_batches,20,completed_at,timestamp with time zone
+marts,fct_production_batches,21,duration_minutes,numeric
+marts,fct_production_batches,22,planned_quantity,numeric
+marts,fct_production_batches,23,actual_quantity,numeric
+marts,fct_production_batches,24,output_quantity,numeric
+marts,fct_production_batches,25,is_missing_actual,boolean
+marts,fct_production_batches,26,is_attainment_comparable,boolean
+marts,fct_production_batches,27,attainment_ratio,numeric
+marts,fct_production_batches,28,consumption_line_count,bigint
+marts,fct_production_batches,29,unknown_cost_line_count,bigint
+marts,fct_production_batches,30,has_unknown_cost,boolean
+marts,fct_production_batches,31,known_material_cost,numeric
+marts,fct_production_batches,32,material_cost,numeric
+marts,fct_production_batches,33,unit_cost,numeric
+marts,fct_purchase_order_lines,1,purchase_order_item_id,bigint
+marts,fct_purchase_order_lines,2,purchase_order_id,bigint
+marts,fct_purchase_order_lines,3,po_number,character varying
+marts,fct_purchase_order_lines,4,po_status,character varying
+marts,fct_purchase_order_lines,5,currency_code,character
+marts,fct_purchase_order_lines,6,supplier_sk,text
+marts,fct_purchase_order_lines,7,supplier_id,bigint
+marts,fct_purchase_order_lines,8,branch_sk,text
+marts,fct_purchase_order_lines,9,branch_id,bigint
+marts,fct_purchase_order_lines,10,stock_item_sk,text
+marts,fct_purchase_order_lines,11,stock_item_id,bigint
+marts,fct_purchase_order_lines,12,uom_sk,text
+marts,fct_purchase_order_lines,13,uom_id,bigint
+marts,fct_purchase_order_lines,14,date_sk,integer
+marts,fct_purchase_order_lines,15,ordered_at,timestamp with time zone
+marts,fct_purchase_order_lines,16,business_date,date
+marts,fct_purchase_order_lines,17,expected_at,timestamp with time zone
+marts,fct_purchase_order_lines,18,expected_date,date
+marts,fct_purchase_order_lines,19,expected_date_sk,integer
+marts,fct_purchase_order_lines,20,ordered_quantity,numeric
+marts,fct_purchase_order_lines,21,expected_unit_cost,numeric
+marts,fct_purchase_order_lines,22,expected_line_value,numeric
+marts,fct_purchase_order_lines,23,is_expected_price_known,boolean
+marts,fct_purchase_order_lines,24,receipt_line_count,bigint
+marts,fct_purchase_order_lines,25,received_quantity_in_ordered_uom,numeric
+marts,fct_purchase_order_lines,26,other_uom_receipt_line_count,bigint
+marts,fct_purchase_order_lines,27,units_comparable,boolean
+marts,fct_purchase_order_lines,28,received_value,numeric
+marts,fct_purchase_order_lines,29,open_quantity,numeric
+marts,fct_purchase_order_lines,30,over_received_quantity,numeric
+marts,fct_purchase_order_lines,31,is_cancelled,boolean
+marts,fct_purchase_order_lines,32,first_received_at,timestamp with time zone
+marts,fct_purchase_order_lines,33,last_received_at,timestamp with time zone
+marts,fct_returns,1,return_item_id,bigint
+marts,fct_returns,2,return_id,bigint
+marts,fct_returns,3,return_number,character varying
+marts,fct_returns,4,sale_id,bigint
+marts,fct_returns,5,sale_item_id,bigint
+marts,fct_returns,6,branch_sk,text
+marts,fct_returns,7,branch_id,bigint
+marts,fct_returns,8,customer_sk,text
+marts,fct_returns,9,customer_id,bigint
+marts,fct_returns,10,product_sk,text
+marts,fct_returns,11,product_id,bigint
+marts,fct_returns,12,uom_sk,text
+marts,fct_returns,13,uom_id,bigint
+marts,fct_returns,14,employee_sk,text
+marts,fct_returns,15,employee_id,bigint
+marts,fct_returns,16,date_sk,integer
+marts,fct_returns,17,business_date,date
+marts,fct_returns,18,returned_at,timestamp with time zone
+marts,fct_returns,19,sale_date_sk,integer
+marts,fct_returns,20,sale_date,date
+marts,fct_returns,21,sale_status,character varying
+marts,fct_returns,22,is_sold,boolean
+marts,fct_returns,23,reason,text
+marts,fct_returns,24,restockable,boolean
+marts,fct_returns,25,returned_quantity,numeric
+marts,fct_returns,26,refund_amount,numeric
+marts,fct_sale_items,1,sale_item_id,bigint
+marts,fct_sale_items,2,sale_id,bigint
+marts,fct_sale_items,3,branch_sk,text
+marts,fct_sale_items,4,branch_id,bigint
+marts,fct_sale_items,5,customer_sk,text
+marts,fct_sale_items,6,customer_id,bigint
+marts,fct_sale_items,7,product_sk,text
+marts,fct_sale_items,8,product_id,bigint
+marts,fct_sale_items,9,uom_sk,text
+marts,fct_sale_items,10,uom_id,bigint
+marts,fct_sale_items,11,date_sk,integer
+marts,fct_sale_items,12,business_date,date
+marts,fct_sale_items,13,sold_at,timestamp with time zone
+marts,fct_sale_items,14,sale_status,character varying
+marts,fct_sale_items,15,is_completed,boolean
+marts,fct_sale_items,16,is_sold,boolean
+marts,fct_sale_items,17,quantity,numeric
+marts,fct_sale_items,18,unit_price,numeric
+marts,fct_sale_items,19,gross_amount,numeric
+marts,fct_sale_items,20,discount_amount,numeric
+marts,fct_sale_items,21,net_amount,numeric
+marts,fct_sale_items,22,returned_quantity,numeric
+marts,fct_sale_items,23,net_quantity,numeric
+marts,fct_sale_items,24,refund_amount,numeric
+marts,fct_sale_items,25,net_after_refund_amount,numeric
+marts,fct_sale_promotions,1,sale_promotion_id,bigint
+marts,fct_sale_promotions,2,sale_id,bigint
+marts,fct_sale_promotions,3,promotion_sk,text
+marts,fct_sale_promotions,4,promotion_id,bigint
+marts,fct_sale_promotions,5,branch_sk,text
+marts,fct_sale_promotions,6,branch_id,bigint
+marts,fct_sale_promotions,7,customer_sk,text
+marts,fct_sale_promotions,8,customer_id,bigint
+marts,fct_sale_promotions,9,date_sk,integer
+marts,fct_sale_promotions,10,business_date,date
+marts,fct_sale_promotions,11,applied_at,timestamp with time zone
+marts,fct_sale_promotions,12,sale_status,character varying
+marts,fct_sale_promotions,13,is_sold,boolean
+marts,fct_sale_promotions,14,coupon_code,character varying
+marts,fct_sale_promotions,15,discount_amount,numeric
+marts,fct_sales,1,sale_id,bigint
+marts,fct_sales,2,receipt_number,character varying
+marts,fct_sales,3,branch_sk,text
+marts,fct_sales,4,branch_id,bigint
+marts,fct_sales,5,customer_sk,text
+marts,fct_sales,6,customer_id,bigint
+marts,fct_sales,7,employee_sk,text
+marts,fct_sales,8,employee_id,bigint
+marts,fct_sales,9,date_sk,integer
+marts,fct_sales,10,business_date,date
+marts,fct_sales,11,sold_at,timestamp with time zone
+marts,fct_sales,12,opened_at,timestamp with time zone
+marts,fct_sales,13,completed_at,timestamp with time zone
+marts,fct_sales,14,channel,character varying
+marts,fct_sales,15,sale_status,character varying
+marts,fct_sales,16,is_completed,boolean
+marts,fct_sales,17,is_sold,boolean
+marts,fct_sales,18,line_count,bigint
+marts,fct_sales,19,gross_amount,numeric
+marts,fct_sales,20,discount_amount,numeric
+marts,fct_sales,21,net_amount,numeric
+marts,fct_sales,22,tax_amount,numeric
+marts,fct_sales,23,total_amount,numeric
+marts,fct_sales,24,payment_count,bigint
+marts,fct_sales,25,failed_payment_count,bigint
+marts,fct_sales,26,collected_amount,numeric
+marts,fct_sales,27,pending_amount,numeric
+marts,fct_sales,28,failed_amount,numeric
+marts,fct_sales,29,payment_methods,text
+marts,fct_sales,30,returned_line_count,bigint
+marts,fct_sales,31,refund_amount,numeric
+marts,fct_sales,32,net_after_refund_amount,numeric
+marts,fct_shifts,1,shift_id,bigint
+marts,fct_shifts,2,shift_code,character varying
+marts,fct_shifts,3,branch_sk,text
+marts,fct_shifts,4,branch_id,bigint
+marts,fct_shifts,5,employee_sk,text
+marts,fct_shifts,6,employee_id,bigint
+marts,fct_shifts,7,status,character varying
+marts,fct_shifts,8,opened_at,timestamp with time zone
+marts,fct_shifts,9,date_sk,integer
+marts,fct_shifts,10,business_date,date
+marts,fct_shifts,11,closed_at,timestamp with time zone
+marts,fct_shifts,12,closed_date_sk,integer
+marts,fct_shifts,13,closed_date,date
+marts,fct_shifts,14,opening_float_amount,numeric
+marts,fct_shifts,15,cash_movement_count,bigint
+marts,fct_shifts,16,float_in_amount,numeric
+marts,fct_shifts,17,sale_cash_in_amount,numeric
+marts,fct_shifts,18,other_in_amount,numeric
+marts,fct_shifts,19,cash_out_amount,numeric
+marts,fct_shifts,20,refund_out_amount,numeric
+marts,fct_shifts,21,other_out_amount,numeric
+marts,fct_shifts,22,total_cash_in_amount,numeric
+marts,fct_shifts,23,total_cash_out_amount,numeric
+marts,fct_shifts,24,expected_closing_cash_amount,numeric
+marts,fct_shifts,25,counted_closing_cash_amount,numeric
+marts,fct_shifts,26,cash_variance_amount,numeric
+marts,fct_shifts,27,is_closed,boolean
+marts,fct_shifts,28,has_counted_cash,boolean
+marts,fct_shifts,29,is_counted_equal_expected,boolean
+marts,fct_shifts,30,is_float_in_equal_opening_float,boolean
+marts,fct_stock_movements,1,stock_movement_id,bigint
+marts,fct_stock_movements,2,branch_sk,text
+marts,fct_stock_movements,3,branch_id,bigint
+marts,fct_stock_movements,4,stock_item_sk,text
+marts,fct_stock_movements,5,stock_item_id,bigint
+marts,fct_stock_movements,6,inventory_lot_sk,text
+marts,fct_stock_movements,7,inventory_lot_id,bigint
+marts,fct_stock_movements,8,uom_sk,text
+marts,fct_stock_movements,9,uom_id,bigint
+marts,fct_stock_movements,10,date_sk,integer
+marts,fct_stock_movements,11,business_date,date
+marts,fct_stock_movements,12,occurred_at,timestamp with time zone
+marts,fct_stock_movements,13,employee_sk,text
+marts,fct_stock_movements,14,employee_id,bigint
+marts,fct_stock_movements,15,movement_type,character varying
+marts,fct_stock_movements,16,signed_quantity,numeric
+marts,fct_stock_movements,17,source_type,character varying
+marts,fct_stock_movements,18,source_id,bigint
+marts,fct_stock_movements,19,is_sign_consistent,boolean
+marts,fct_stock_movements,20,movement_unit_cost,numeric
+marts,fct_stock_movements,21,lot_unit_cost,numeric
+marts,fct_stock_movements,22,unit_cost,numeric
+marts,fct_stock_movements,23,cost_basis,text
+marts,fct_stock_movements,24,signed_value,numeric
+marts,fct_stock_movements,25,has_unknown_cost,boolean
+marts,fct_waste_records,1,waste_record_id,bigint
+marts,fct_waste_records,2,branch_sk,text
+marts,fct_waste_records,3,branch_id,bigint
+marts,fct_waste_records,4,stock_item_sk,text
+marts,fct_waste_records,5,stock_item_id,bigint
+marts,fct_waste_records,6,inventory_lot_sk,text
+marts,fct_waste_records,7,inventory_lot_id,bigint
+marts,fct_waste_records,8,uom_sk,text
+marts,fct_waste_records,9,uom_id,bigint
+marts,fct_waste_records,10,employee_sk,text
+marts,fct_waste_records,11,employee_id,bigint
+marts,fct_waste_records,12,date_sk,integer
+marts,fct_waste_records,13,business_date,date
+marts,fct_waste_records,14,recorded_at,timestamp with time zone
+marts,fct_waste_records,15,reason_code,character varying
+marts,fct_waste_records,16,quantity,numeric
+marts,fct_waste_records,17,unit_cost,numeric
+marts,fct_waste_records,18,waste_value,numeric
+marts,fct_waste_records,19,has_unknown_cost,boolean
+marts,fct_waste_records,20,has_no_lot,boolean
+marts,fct_waste_records,21,has_stock_movement,boolean
+marts,fct_waste_records,22,is_movement_quantity_matching,boolean
+marts,fct_weather_hourly,1,location_code,character varying
+marts,fct_weather_hourly,2,observed_at,timestamp with time zone
+marts,fct_weather_hourly,3,date_sk,integer
+marts,fct_weather_hourly,4,business_date,date
+marts,fct_weather_hourly,5,business_hour,integer
+marts,fct_weather_hourly,6,temperature_c,double precision
+marts,fct_weather_hourly,7,apparent_temperature_c,double precision
+marts,fct_weather_hourly,8,relative_humidity_pct,double precision
+marts,fct_weather_hourly,9,precipitation_mm,double precision
+marts,fct_weather_hourly,10,rain_mm,double precision
+marts,fct_weather_hourly,11,weather_code,bigint
+marts,fct_weather_hourly,12,weather_category,text
+marts,fct_weather_hourly,13,is_raining,boolean
+marts,fct_weather_hourly,14,cloud_cover_pct,double precision
+marts,fct_weather_hourly,15,shortwave_radiation_wm2,double precision
+marts,fct_weather_hourly,16,wind_speed_kmh,double precision
+marts,rpt_cash_reconciliation,1,shift_id,bigint
+marts,rpt_cash_reconciliation,2,shift_code,character varying
+marts,rpt_cash_reconciliation,3,branch_sk,text
+marts,rpt_cash_reconciliation,4,branch_id,bigint
+marts,rpt_cash_reconciliation,5,branch_name,character varying
+marts,rpt_cash_reconciliation,6,employee_sk,text
+marts,rpt_cash_reconciliation,7,employee_id,bigint
+marts,rpt_cash_reconciliation,8,employee_name,character varying
+marts,rpt_cash_reconciliation,9,date_sk,integer
+marts,rpt_cash_reconciliation,10,business_date,date
+marts,rpt_cash_reconciliation,11,status,character varying
+marts,rpt_cash_reconciliation,12,opened_at,timestamp with time zone
+marts,rpt_cash_reconciliation,13,closed_at,timestamp with time zone
+marts,rpt_cash_reconciliation,14,opening_float_amount,numeric
+marts,rpt_cash_reconciliation,15,float_in_amount,numeric
+marts,rpt_cash_reconciliation,16,sale_cash_in_amount,numeric
+marts,rpt_cash_reconciliation,17,other_in_amount,numeric
+marts,rpt_cash_reconciliation,18,cash_out_amount,numeric
+marts,rpt_cash_reconciliation,19,refund_out_amount,numeric
+marts,rpt_cash_reconciliation,20,other_out_amount,numeric
+marts,rpt_cash_reconciliation,21,total_cash_in_amount,numeric
+marts,rpt_cash_reconciliation,22,total_cash_out_amount,numeric
+marts,rpt_cash_reconciliation,23,expected_closing_cash_amount,numeric
+marts,rpt_cash_reconciliation,24,counted_closing_cash_amount,numeric
+marts,rpt_cash_reconciliation,25,cash_variance_amount,numeric
+marts,rpt_cash_reconciliation,26,variance_status,text
+marts,rpt_cash_reconciliation,27,has_counted_cash,boolean
+marts,rpt_cash_reconciliation,28,counted_cash_is_independent,boolean
+marts,rpt_cash_reconciliation,29,branch_day_shift_count,bigint
+marts,rpt_cash_reconciliation,30,is_float_in_equal_opening_float,boolean
+marts,rpt_customer_360,1,customer_sk,text
+marts,rpt_customer_360,2,customer_id,bigint
+marts,rpt_customer_360,3,customer_code,character varying
+marts,rpt_customer_360,4,full_name,character varying
+marts,rpt_customer_360,5,joined_at,timestamp with time zone
+marts,rpt_customer_360,6,marketing_consent,boolean
+marts,rpt_customer_360,7,is_active,boolean
+marts,rpt_customer_360,8,order_count,bigint
+marts,rpt_customer_360,9,gross_amount,numeric
+marts,rpt_customer_360,10,discount_amount,numeric
+marts,rpt_customer_360,11,revenue_amount,numeric
+marts,rpt_customer_360,12,refund_amount,numeric
+marts,rpt_customer_360,13,net_after_refund_amount,numeric
+marts,rpt_customer_360,14,average_order_value,numeric
+marts,rpt_customer_360,15,first_purchase_date,date
+marts,rpt_customer_360,16,last_purchase_date,date
+marts,rpt_customer_360,17,loyalty_points_balance,bigint
+marts,rpt_customer_360,18,points_earned,bigint
+marts,rpt_customer_360,19,points_redeemed,bigint
+marts,rpt_customer_360,20,last_loyalty_at,timestamp with time zone
+marts,rpt_daily_operations,1,date_sk,integer
+marts,rpt_daily_operations,2,business_date,date
+marts,rpt_daily_operations,3,branch_sk,text
+marts,rpt_daily_operations,4,branch_id,bigint
+marts,rpt_daily_operations,5,uom_sk,text
+marts,rpt_daily_operations,6,uom_id,bigint
+marts,rpt_daily_operations,7,uom_code,character varying
+marts,rpt_daily_operations,8,uom_dimension,character varying
+marts,rpt_daily_operations,9,batch_count,bigint
+marts,rpt_daily_operations,10,completed_batch_count,bigint
+marts,rpt_daily_operations,11,cancelled_batch_count,bigint
+marts,rpt_daily_operations,12,planned_quantity,numeric
+marts,rpt_daily_operations,13,output_quantity,numeric
+marts,rpt_daily_operations,14,attainment_planned_quantity,numeric
+marts,rpt_daily_operations,15,attainment_output_quantity,numeric
+marts,rpt_daily_operations,16,attainment_ratio,numeric
+marts,rpt_daily_operations,17,known_complete_material_cost,numeric
+marts,rpt_daily_operations,18,unknown_cost_batch_count,bigint
+marts,rpt_daily_operations,19,waste_record_count,bigint
+marts,rpt_daily_operations,20,waste_quantity,numeric
+marts,rpt_daily_operations,21,produced_item_waste_quantity,numeric
+marts,rpt_daily_operations,22,known_waste_value,numeric
+marts,rpt_daily_operations,23,unknown_cost_waste_record_count,bigint
+marts,rpt_daily_operations,24,waste_share_of_production,numeric
+marts,rpt_daily_operations,25,stock_movement_count,bigint
+marts,rpt_daily_operations,26,purchase_receipt_quantity,numeric
+marts,rpt_daily_operations,27,production_output_movement_quantity,numeric
+marts,rpt_daily_operations,28,return_in_quantity,numeric
+marts,rpt_daily_operations,29,sale_quantity,numeric
+marts,rpt_daily_operations,30,production_consumption_quantity,numeric
+marts,rpt_daily_operations,31,waste_movement_quantity,numeric
+marts,rpt_daily_operations,32,net_transfer_quantity,numeric
+marts,rpt_daily_operations,33,net_adjustment_quantity,numeric
+marts,rpt_daily_operations,34,net_movement_quantity,numeric
+marts,rpt_daily_sales,1,branch_sk,text
+marts,rpt_daily_sales,2,branch_id,bigint
+marts,rpt_daily_sales,3,branch_name,character varying
+marts,rpt_daily_sales,4,date_sk,integer
+marts,rpt_daily_sales,5,business_date,date
+marts,rpt_daily_sales,6,order_count,bigint
+marts,rpt_daily_sales,7,customer_order_count,bigint
+marts,rpt_daily_sales,8,line_count,numeric
+marts,rpt_daily_sales,9,gross_amount,numeric
+marts,rpt_daily_sales,10,discount_amount,numeric
+marts,rpt_daily_sales,11,net_amount,numeric
+marts,rpt_daily_sales,12,tax_amount,numeric
+marts,rpt_daily_sales,13,revenue_amount,numeric
+marts,rpt_daily_sales,14,refund_amount_by_sale_date,numeric
+marts,rpt_daily_sales,15,net_revenue_amount_by_sale_date,numeric
+marts,rpt_daily_sales,16,return_line_count,bigint
+marts,rpt_daily_sales,17,refund_amount_by_refund_date,numeric
+marts,rpt_daily_sales,18,net_revenue_amount_by_refund_date,numeric
+marts,rpt_daily_sales,19,average_order_value,numeric
+marts,rpt_daily_sales_weather,1,branch_sk,text
+marts,rpt_daily_sales_weather,2,branch_id,bigint
+marts,rpt_daily_sales_weather,3,branch_name,character varying
+marts,rpt_daily_sales_weather,4,date_sk,integer
+marts,rpt_daily_sales_weather,5,business_date,date
+marts,rpt_daily_sales_weather,6,order_count,bigint
+marts,rpt_daily_sales_weather,7,revenue_amount,numeric
+marts,rpt_daily_sales_weather,8,net_revenue_amount_by_sale_date,numeric
+marts,rpt_daily_sales_weather,9,average_order_value,numeric
+marts,rpt_daily_sales_weather,10,location_code,text
+marts,rpt_daily_sales_weather,11,weather_hour_count,bigint
+marts,rpt_daily_sales_weather,12,min_temperature_c,double precision
+marts,rpt_daily_sales_weather,13,max_temperature_c,double precision
+marts,rpt_daily_sales_weather,14,avg_temperature_c,double precision
+marts,rpt_daily_sales_weather,15,total_precipitation_mm,double precision
+marts,rpt_daily_sales_weather,16,rainy_hour_count,bigint
+marts,rpt_daily_sales_weather,17,avg_relative_humidity_pct,double precision
+marts,rpt_daily_sales_weather,18,max_wind_speed_kmh,double precision
+marts,rpt_daily_sales_weather,19,dominant_weather_category,text
+marts,rpt_daily_weather,1,location_code,character varying
+marts,rpt_daily_weather,2,date_sk,integer
+marts,rpt_daily_weather,3,business_date,date
+marts,rpt_daily_weather,4,hour_count,bigint
+marts,rpt_daily_weather,5,min_temperature_c,double precision
+marts,rpt_daily_weather,6,max_temperature_c,double precision
+marts,rpt_daily_weather,7,avg_temperature_c,double precision
+marts,rpt_daily_weather,8,total_precipitation_mm,double precision
+marts,rpt_daily_weather,9,rainy_hour_count,bigint
+marts,rpt_daily_weather,10,avg_relative_humidity_pct,double precision
+marts,rpt_daily_weather,11,max_wind_speed_kmh,double precision
+marts,rpt_daily_weather,12,dominant_weather_category,text
+marts,rpt_inventory_position,1,as_of_date,date
+marts,rpt_inventory_position,2,branch_sk,text
+marts,rpt_inventory_position,3,branch_id,bigint
+marts,rpt_inventory_position,4,branch_code,character varying
+marts,rpt_inventory_position,5,stock_item_sk,text
+marts,rpt_inventory_position,6,stock_item_id,bigint
+marts,rpt_inventory_position,7,stock_item_code,character varying
+marts,rpt_inventory_position,8,stock_item_name,character varying
+marts,rpt_inventory_position,9,item_type,character varying
+marts,rpt_inventory_position,10,inventory_lot_sk,text
+marts,rpt_inventory_position,11,inventory_lot_id,bigint
+marts,rpt_inventory_position,12,lot_code,character varying
+marts,rpt_inventory_position,13,uom_sk,text
+marts,rpt_inventory_position,14,uom_id,bigint
+marts,rpt_inventory_position,15,uom_code,character varying
+marts,rpt_inventory_position,16,received_date,date
+marts,rpt_inventory_position,17,manufactured_date,date
+marts,rpt_inventory_position,18,expiry_date,date
+marts,rpt_inventory_position,19,days_to_expiry,integer
+marts,rpt_inventory_position,20,is_expired,boolean
+marts,rpt_inventory_position,21,book_quantity,numeric
+marts,rpt_inventory_position,22,available_quantity,numeric
+marts,rpt_inventory_position,23,expired_quantity,numeric
+marts,rpt_inventory_position,24,unit_cost,numeric
+marts,rpt_inventory_position,25,book_value,numeric
+marts,rpt_inventory_position,26,available_value,numeric
+marts,rpt_inventory_position,27,expired_value,numeric
+marts,rpt_inventory_position,28,has_unknown_cost,boolean
+marts,rpt_inventory_position,29,is_negative_balance,boolean
+marts,rpt_inventory_position,30,has_mixed_uom,boolean
+marts,rpt_procurement_status,1,purchase_order_item_id,bigint
+marts,rpt_procurement_status,2,purchase_order_id,bigint
+marts,rpt_procurement_status,3,po_number,character varying
+marts,rpt_procurement_status,4,po_status,character varying
+marts,rpt_procurement_status,5,supplier_sk,text
+marts,rpt_procurement_status,6,supplier_id,bigint
+marts,rpt_procurement_status,7,supplier_code,character varying
+marts,rpt_procurement_status,8,supplier_name,character varying
+marts,rpt_procurement_status,9,branch_sk,text
+marts,rpt_procurement_status,10,branch_id,bigint
+marts,rpt_procurement_status,11,stock_item_sk,text
+marts,rpt_procurement_status,12,stock_item_id,bigint
+marts,rpt_procurement_status,13,stock_item_name,character varying
+marts,rpt_procurement_status,14,uom_sk,text
+marts,rpt_procurement_status,15,uom_id,bigint
+marts,rpt_procurement_status,16,uom_code,character varying
+marts,rpt_procurement_status,17,date_sk,integer
+marts,rpt_procurement_status,18,business_date,date
+marts,rpt_procurement_status,19,expected_date_sk,integer
+marts,rpt_procurement_status,20,expected_date,date
+marts,rpt_procurement_status,21,ordered_quantity,numeric
+marts,rpt_procurement_status,22,received_quantity_in_ordered_uom,numeric
+marts,rpt_procurement_status,23,units_comparable,boolean
+marts,rpt_procurement_status,24,receipt_status,text
+marts,rpt_procurement_status,25,over_short_quantity,numeric
+marts,rpt_procurement_status,26,open_quantity,numeric
+marts,rpt_procurement_status,27,expected_unit_cost,numeric
+marts,rpt_procurement_status,28,expected_line_value,numeric
+marts,rpt_procurement_status,29,received_value,numeric
+marts,rpt_procurement_status,30,receipt_line_count,bigint
+marts,rpt_procurement_status,31,other_uom_receipt_line_count,bigint
+marts,rpt_procurement_status,32,first_received_date,date
+marts,rpt_procurement_status,33,last_received_date,date
+marts,rpt_procurement_status,34,as_of_date,date
+marts,rpt_procurement_status,35,is_open,boolean
+marts,rpt_procurement_status,36,days_open,integer
+marts,rpt_procurement_status,37,is_overdue,boolean
+marts,rpt_procurement_status,38,days_overdue,integer
+marts,rpt_procurement_status,39,days_late_at_completion,integer
+marts,rpt_procurement_status,40,is_status_inconsistent,boolean
+marts,rpt_product_sales,1,date_sk,integer
+marts,rpt_product_sales,2,business_date,date
+marts,rpt_product_sales,3,branch_sk,text
+marts,rpt_product_sales,4,branch_id,bigint
+marts,rpt_product_sales,5,branch_name,character varying
+marts,rpt_product_sales,6,product_id,bigint
+marts,rpt_product_sales,7,sku,character varying
+marts,rpt_product_sales,8,product_name,character varying
+marts,rpt_product_sales,9,product_type,character varying
+marts,rpt_product_sales,10,category_name,character varying
+marts,rpt_product_sales,11,uom_id,bigint
+marts,rpt_product_sales,12,uom_code,character varying
+marts,rpt_product_sales,13,order_count,bigint
+marts,rpt_product_sales,14,line_count,bigint
+marts,rpt_product_sales,15,sold_quantity,numeric
+marts,rpt_product_sales,16,gross_amount,numeric
+marts,rpt_product_sales,17,discount_amount,numeric
+marts,rpt_product_sales,18,net_amount,numeric
+marts,rpt_product_sales,19,returned_quantity,numeric
+marts,rpt_product_sales,20,net_quantity,numeric
+marts,rpt_product_sales,21,refund_amount,numeric
+marts,rpt_product_sales,22,net_after_refund_amount,numeric
