@@ -6,6 +6,7 @@ cubes:
       - name: uom_id
         sql: '{CUBE}."uom_id"'
         type: number
+        primary_key: true
       - name: uom_code
         sql: '{CUBE}."uom_code"'
         type: string

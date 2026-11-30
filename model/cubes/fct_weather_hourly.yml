@@ -51,6 +51,11 @@ cubes:
       - name: wind_speed_kmh
         sql: '{CUBE}."wind_speed_kmh"'
         type: number
+      - name: row_key
+        description: "Identifies a row: location_code, observed_at together."
+        sql: "CONCAT_WS('|', {CUBE}.\"location_code\", {CUBE}.\"observed_at\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

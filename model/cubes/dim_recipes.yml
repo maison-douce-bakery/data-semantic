@@ -6,6 +6,7 @@ cubes:
       - name: recipe_sk
         sql: '{CUBE}."recipe_sk"'
         type: string
+        primary_key: true
       - name: recipe_id
         sql: '{CUBE}."recipe_id"'
         type: number

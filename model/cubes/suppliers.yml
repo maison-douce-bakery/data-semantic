@@ -6,6 +6,7 @@ cubes:
       - name: supplier_id
         sql: '{CUBE}."supplier_id"'
         type: number
+        primary_key: true
       - name: supplier_code
         sql: '{CUBE}."supplier_code"'
         type: string

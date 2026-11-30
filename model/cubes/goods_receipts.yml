@@ -6,6 +6,7 @@ cubes:
       - name: goods_receipt_id
         sql: '{CUBE}."goods_receipt_id"'
         type: number
+        primary_key: true
       - name: receipt_number
         sql: '{CUBE}."receipt_number"'
         type: string

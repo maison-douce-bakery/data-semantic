@@ -4,30 +4,58 @@
 # Revenue counts SOLD receipts only (is_sold: completed, partially refunded or refunded). The facts never filter
 # status, so every revenue measure carries that filter. Names match the DBHub reports where both exist.
 
-# --- Dimensions -------------------------------------------------------------------------------------------------
+# --- Primary keys -----------------------------------------------------------------------------------------------
+# Cube needs a primary key on every cube to join and to list rows (its SQL API refuses a row-level query without
+# one). The first column of an operational table (schema bakery) is its key, so only the exceptions are listed
+# for them. Every mart is listed here with its documented grain (the dbt models); a key of several columns becomes
+# the dimension row_key. A new mart without a line here fails the generator.
 
-[dim_date]
-primary_key = "date_sk"
-
-[dim_branches]
-primary_key = "branch_sk"
-
-[dim_customers]
-primary_key = "customer_sk"
-
-[dim_employees]
-primary_key = "employee_sk"
-
-[dim_products]
-primary_key = "product_sk"
-
-[dim_units_of_measure]
-primary_key = "uom_sk"
+[primary_keys]
+# Operational junction tables
+product_allergens = ["product_id", "allergen_id"]
+promotion_products = ["promotion_id", "product_id"]
+# Dimensions: one row per surrogate key (a version of the entity for the versioned ones)
+dim_allergens = "allergen_sk"
+dim_branches = "branch_sk"
+dim_customers = "customer_sk"
+dim_date = "date_sk"
+dim_employees = "employee_sk"
+dim_inventory_lots = "inventory_lot_sk"
+dim_products = "product_sk"
+dim_promotions = "promotion_sk"
+dim_recipes = "recipe_sk"
+dim_stock_items = "stock_item_sk"
+dim_suppliers = "supplier_sk"
+dim_units_of_measure = "uom_sk"
+bridge_recipe_items = "recipe_item_sk"
+# Facts: one row per source row
+fct_cash_movements = "cash_movement_id"
+fct_goods_receipt_lines = "goods_receipt_item_id"
+fct_loyalty_transactions = "loyalty_transaction_id"
+fct_payments = "payment_id"
+fct_production_batches = "production_batch_id"
+fct_purchase_order_lines = "purchase_order_item_id"
+fct_returns = "return_item_id"
+fct_sale_items = "sale_item_id"
+fct_sale_promotions = "sale_promotion_id"
+fct_sales = "sale_id"
+fct_shifts = "shift_id"
+fct_stock_movements = "stock_movement_id"
+fct_waste_records = "waste_record_id"
+fct_weather_hourly = ["location_code", "observed_at"]
+# Reports
+rpt_cash_reconciliation = "shift_id"
+rpt_customer_360 = "customer_sk"
+rpt_daily_operations = ["date_sk", "branch_sk", "uom_sk"]
+rpt_daily_sales = ["branch_sk", "date_sk"]
+rpt_daily_sales_weather = ["branch_sk", "date_sk"]
+rpt_daily_weather = ["location_code", "date_sk"]
+rpt_inventory_position = ["branch_sk", "stock_item_sk", "inventory_lot_sk", "uom_sk"]
+rpt_procurement_status = "purchase_order_item_id"
+rpt_product_sales = ["date_sk", "branch_sk", "product_id", "uom_id"]
 
 # --- Sales: one row per receipt ---------------------------------------------------------------------------------
 
-[fct_sales]
-primary_key = "sale_id"
 
 [[fct_sales.measures]]
 name = "order_count"
@@ -108,8 +136,6 @@ on = "employee_sk"
 
 # --- Sale lines: one row per receipt line -----------------------------------------------------------------------
 
-[fct_sale_items]
-primary_key = "sale_item_id"
 
 [[fct_sale_items.measures]]
 name = "line_count"
@@ -199,8 +225,6 @@ on = "uom_sk"
 
 # --- Payments: one row per payment ------------------------------------------------------------------------------
 
-[fct_payments]
-primary_key = "payment_id"
 
 [[fct_payments.measures]]
 name = "payment_count"
@@ -233,8 +257,6 @@ on = "customer_sk"
 
 # --- Returns: one row per returned line -------------------------------------------------------------------------
 
-[fct_returns]
-primary_key = "return_item_id"
 
 [[fct_returns.measures]]
 name = "return_line_count"

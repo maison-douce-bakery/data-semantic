@@ -69,6 +69,11 @@ cubes:
       - name: net_after_refund_amount
         sql: '{CUBE}."net_after_refund_amount"'
         type: number
+      - name: row_key
+        description: "Identifies a row: date_sk, branch_sk, product_id, uom_id together."
+        sql: "CONCAT_WS('|', {CUBE}.\"date_sk\", {CUBE}.\"branch_sk\", {CUBE}.\"product_id\", {CUBE}.\"uom_id\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

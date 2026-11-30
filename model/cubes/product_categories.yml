@@ -6,6 +6,7 @@ cubes:
       - name: category_id
         sql: '{CUBE}."category_id"'
         type: number
+        primary_key: true
       - name: category_code
         sql: '{CUBE}."category_code"'
         type: string

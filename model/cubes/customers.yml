@@ -6,6 +6,7 @@ cubes:
       - name: customer_id
         sql: '{CUBE}."customer_id"'
         type: number
+        primary_key: true
       - name: customer_code
         sql: '{CUBE}."customer_code"'
         type: string

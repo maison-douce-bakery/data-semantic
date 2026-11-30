@@ -105,6 +105,11 @@ cubes:
       - name: net_movement_quantity
         sql: '{CUBE}."net_movement_quantity"'
         type: number
+      - name: row_key
+        description: "Identifies a row: date_sk, branch_sk, uom_sk together."
+        sql: "CONCAT_WS('|', {CUBE}.\"date_sk\", {CUBE}.\"branch_sk\", {CUBE}.\"uom_sk\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

@@ -6,6 +6,7 @@ cubes:
       - name: allergen_id
         sql: '{CUBE}."allergen_id"'
         type: number
+        primary_key: true
       - name: allergen_code
         sql: '{CUBE}."allergen_code"'
         type: string

@@ -39,6 +39,11 @@ cubes:
       - name: dominant_weather_category
         sql: '{CUBE}."dominant_weather_category"'
         type: string
+      - name: row_key
+        description: "Identifies a row: location_code, date_sk together."
+        sql: "CONCAT_WS('|', {CUBE}.\"location_code\", {CUBE}.\"date_sk\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

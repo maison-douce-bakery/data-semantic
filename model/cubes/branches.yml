@@ -6,6 +6,7 @@ cubes:
       - name: branch_id
         sql: '{CUBE}."branch_id"'
         type: number
+        primary_key: true
       - name: branch_code
         sql: '{CUBE}."branch_code"'
         type: string

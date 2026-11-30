@@ -6,6 +6,7 @@ cubes:
       - name: inventory_lot_sk
         sql: '{CUBE}."inventory_lot_sk"'
         type: string
+        primary_key: true
       - name: inventory_lot_id
         sql: '{CUBE}."inventory_lot_id"'
         type: number
