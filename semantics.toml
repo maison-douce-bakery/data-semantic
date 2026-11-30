@@ -1,0 +1,278 @@
+# Business semantics added on top of the generated cubes: primary keys, measures and joins.
+# scripts/generate_cubes.py merges this file into model/cubes/*.yml and checks every column it names.
+#
+# Revenue counts SOLD receipts only (is_sold: completed, partially refunded or refunded). The facts never filter
+# status, so every revenue measure carries that filter. Names match the DBHub reports where both exist.
+
+# --- Dimensions -------------------------------------------------------------------------------------------------
+
+[dim_date]
+primary_key = "date_sk"
+
+[dim_branches]
+primary_key = "branch_sk"
+
+[dim_customers]
+primary_key = "customer_sk"
+
+[dim_employees]
+primary_key = "employee_sk"
+
+[dim_products]
+primary_key = "product_sk"
+
+[dim_units_of_measure]
+primary_key = "uom_sk"
+
+# --- Sales: one row per receipt ---------------------------------------------------------------------------------
+
+[fct_sales]
+primary_key = "sale_id"
+
+[[fct_sales.measures]]
+name = "order_count"
+type = "count"
+filter = "is_sold"
+description = "Number of sold receipts."
+
+[[fct_sales.measures]]
+name = "gross_sales"
+type = "sum"
+column = "gross_amount"
+filter = "is_sold"
+description = "Sum of line amounts before discounts, tax excluded."
+
+[[fct_sales.measures]]
+name = "discount_total"
+type = "sum"
+column = "discount_amount"
+filter = "is_sold"
+description = "Sum of discounts."
+
+[[fct_sales.measures]]
+name = "net_sales"
+type = "sum"
+column = "net_amount"
+filter = "is_sold"
+description = "Gross amount minus discounts, tax excluded."
+
+[[fct_sales.measures]]
+name = "tax_total"
+type = "sum"
+column = "tax_amount"
+filter = "is_sold"
+description = "Sum of tax."
+
+[[fct_sales.measures]]
+name = "receipt_revenue"
+type = "sum"
+column = "total_amount"
+filter = "is_sold"
+description = "Receipt revenue: the receipt totals, tax included. It is not profit."
+
+[[fct_sales.measures]]
+name = "refund_total"
+type = "sum"
+column = "refund_amount"
+filter = "is_sold"
+description = "Refunds of the sold receipts, counted on the ORIGINAL sale date."
+
+[[fct_sales.measures]]
+name = "net_revenue_after_refund"
+type = "sum"
+column = "net_after_refund_amount"
+filter = "is_sold"
+description = "Receipt revenue minus refunds, by the original sale date. It is not profit."
+
+[[fct_sales.measures]]
+name = "average_order_value"
+type = "number"
+sql = "{receipt_revenue} / NULLIF({order_count}, 0)"
+description = "Receipt revenue divided by the number of sold receipts, so it stays correct at any grouping."
+
+[[fct_sales.joins]]
+to = "dim_date"
+on = "date_sk"
+
+[[fct_sales.joins]]
+to = "dim_branches"
+on = "branch_sk"
+
+[[fct_sales.joins]]
+to = "dim_customers"
+on = "customer_sk"
+
+[[fct_sales.joins]]
+to = "dim_employees"
+on = "employee_sk"
+
+# --- Sale lines: one row per receipt line -----------------------------------------------------------------------
+
+[fct_sale_items]
+primary_key = "sale_item_id"
+
+[[fct_sale_items.measures]]
+name = "line_count"
+type = "count"
+filter = "is_sold"
+description = "Number of sold receipt lines. Not the number of receipts."
+
+[[fct_sale_items.measures]]
+name = "quantity_sold"
+type = "sum"
+column = "quantity"
+filter = "is_sold"
+description = "Quantity sold. Group by unit of measure: quantities of different units must not be added."
+
+[[fct_sale_items.measures]]
+name = "quantity_returned"
+type = "sum"
+column = "returned_quantity"
+filter = "is_sold"
+description = "Quantity returned. Group by unit of measure."
+
+[[fct_sale_items.measures]]
+name = "quantity_net"
+type = "sum"
+column = "net_quantity"
+filter = "is_sold"
+description = "Quantity sold minus returned. Group by unit of measure."
+
+[[fct_sale_items.measures]]
+name = "gross_line_sales"
+type = "sum"
+column = "gross_amount"
+filter = "is_sold"
+description = "Line amounts before line discounts. Line sales exclude receipt-level adjustments and tax: they are not receipt revenue."
+
+[[fct_sale_items.measures]]
+name = "line_discount_total"
+type = "sum"
+column = "discount_amount"
+filter = "is_sold"
+description = "Line discounts."
+
+[[fct_sale_items.measures]]
+name = "net_line_sales"
+type = "sum"
+column = "net_amount"
+filter = "is_sold"
+description = "Line sales after line discounts."
+
+[[fct_sale_items.measures]]
+name = "line_refund_total"
+type = "sum"
+column = "refund_amount"
+filter = "is_sold"
+description = "Refunds of the lines, counted on the original sale date."
+
+[[fct_sale_items.measures]]
+name = "net_line_sales_after_refund"
+type = "sum"
+column = "net_after_refund_amount"
+filter = "is_sold"
+description = "Line sales after discounts and refunds. Not receipt revenue and not profit."
+
+[[fct_sale_items.joins]]
+to = "fct_sales"
+on = "sale_id"
+
+[[fct_sale_items.joins]]
+to = "dim_date"
+on = "date_sk"
+
+[[fct_sale_items.joins]]
+to = "dim_branches"
+on = "branch_sk"
+
+[[fct_sale_items.joins]]
+to = "dim_customers"
+on = "customer_sk"
+
+[[fct_sale_items.joins]]
+to = "dim_products"
+on = "product_sk"
+
+[[fct_sale_items.joins]]
+to = "dim_units_of_measure"
+on = "uom_sk"
+
+# --- Payments: one row per payment ------------------------------------------------------------------------------
+
+[fct_payments]
+primary_key = "payment_id"
+
+[[fct_payments.measures]]
+name = "payment_count"
+type = "count"
+description = "Number of payments of any status."
+
+[[fct_payments.measures]]
+name = "payment_total"
+type = "sum"
+column = "payment_amount"
+description = "Sum of payment amounts of any status."
+
+[[fct_payments.measures]]
+name = "collected_total"
+type = "sum"
+column = "collected_amount"
+description = "Sum of the amounts actually collected."
+
+[[fct_payments.joins]]
+to = "dim_date"
+on = "date_sk"
+
+[[fct_payments.joins]]
+to = "dim_branches"
+on = "branch_sk"
+
+[[fct_payments.joins]]
+to = "dim_customers"
+on = "customer_sk"
+
+# --- Returns: one row per returned line -------------------------------------------------------------------------
+
+[fct_returns]
+primary_key = "return_item_id"
+
+[[fct_returns.measures]]
+name = "return_line_count"
+type = "count"
+description = "Number of returned lines."
+
+[[fct_returns.measures]]
+name = "returned_quantity_total"
+type = "sum"
+column = "returned_quantity"
+description = "Returned quantity. Group by unit of measure."
+
+[[fct_returns.measures]]
+name = "refunded_total"
+type = "sum"
+column = "refund_amount"
+description = "Refund amounts counted on the date of the RETURN. For refunds on the original sale date use fct_sales.refund_total."
+
+[[fct_returns.joins]]
+to = "dim_date"
+on = "date_sk"
+
+[[fct_returns.joins]]
+to = "dim_branches"
+on = "branch_sk"
+
+[[fct_returns.joins]]
+to = "dim_customers"
+on = "customer_sk"
+
+[[fct_returns.joins]]
+to = "dim_employees"
+on = "employee_sk"
+
+[[fct_returns.joins]]
+to = "dim_products"
+on = "product_sk"
+
+[[fct_returns.joins]]
+to = "dim_units_of_measure"
+on = "uom_sk"
