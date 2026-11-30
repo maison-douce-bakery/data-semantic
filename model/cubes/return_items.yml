@@ -6,6 +6,7 @@ cubes:
       - name: return_item_id
         sql: '{CUBE}."return_item_id"'
         type: number
+        primary_key: true
       - name: return_id
         sql: '{CUBE}."return_id"'
         type: number

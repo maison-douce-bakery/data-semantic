@@ -6,6 +6,7 @@ cubes:
       - name: waste_record_id
         sql: '{CUBE}."waste_record_id"'
         type: number
+        primary_key: true
       - name: branch_id
         sql: '{CUBE}."branch_id"'
         type: number

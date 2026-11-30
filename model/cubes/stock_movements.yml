@@ -6,6 +6,7 @@ cubes:
       - name: stock_movement_id
         sql: '{CUBE}."stock_movement_id"'
         type: number
+        primary_key: true
       - name: branch_id
         sql: '{CUBE}."branch_id"'
         type: number

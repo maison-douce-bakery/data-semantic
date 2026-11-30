@@ -60,6 +60,11 @@ cubes:
       - name: average_order_value
         sql: '{CUBE}."average_order_value"'
         type: number
+      - name: row_key
+        description: "Identifies a row: branch_sk, date_sk together."
+        sql: "CONCAT_WS('|', {CUBE}.\"branch_sk\", {CUBE}.\"date_sk\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

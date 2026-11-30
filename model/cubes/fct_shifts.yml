@@ -6,6 +6,7 @@ cubes:
       - name: shift_id
         sql: '{CUBE}."shift_id"'
         type: number
+        primary_key: true
       - name: shift_code
         sql: '{CUBE}."shift_code"'
         type: string

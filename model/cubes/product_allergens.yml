@@ -27,6 +27,11 @@ cubes:
       - name: _deleted_at
         sql: '{CUBE}."_deleted_at"'
         type: time
+      - name: row_key
+        description: "Identifies a row: product_id, allergen_id together."
+        sql: "CONCAT_WS('|', {CUBE}.\"product_id\", {CUBE}.\"allergen_id\")"
+        type: string
+        primary_key: true
     measures:
       - name: count
         type: count

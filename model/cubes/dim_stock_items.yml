@@ -6,6 +6,7 @@ cubes:
       - name: stock_item_sk
         sql: '{CUBE}."stock_item_sk"'
         type: string
+        primary_key: true
       - name: stock_item_id
         sql: '{CUBE}."stock_item_id"'
         type: number

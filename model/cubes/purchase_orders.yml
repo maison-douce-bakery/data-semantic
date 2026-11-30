@@ -6,6 +6,7 @@ cubes:
       - name: purchase_order_id
         sql: '{CUBE}."purchase_order_id"'
         type: number
+        primary_key: true
       - name: po_number
         sql: '{CUBE}."po_number"'
         type: string

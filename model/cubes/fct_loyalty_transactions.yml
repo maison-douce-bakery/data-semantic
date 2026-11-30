@@ -6,6 +6,7 @@ cubes:
       - name: loyalty_transaction_id
         sql: '{CUBE}."loyalty_transaction_id"'
         type: number
+        primary_key: true
       - name: customer_sk
         sql: '{CUBE}."customer_sk"'
         type: string

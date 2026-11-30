@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a running Cube image against the model, without a database (standard library only).
 
-Reads /meta, expects every cube and measure of columns.csv and semantics.toml, then asks Cube to generate SQL for queries
+Reads /meta, expects every cube of columns.csv with its measures (semantics.toml) and one primary key each, then asks Cube to generate SQL for queries
 that cross the joins. Both only compile the model, so a bad measure or join fails here instead of at the first request.
 """
 
@@ -78,9 +78,11 @@ def main() -> int:
             time.sleep(3)
 
     found = {cube["name"]: {m["name"].split(".", 1)[1] for m in cube["measures"]} for cube in meta["cubes"]}
+    keyless = sorted(c["name"] for c in meta["cubes"] if not any(d.get("primaryKey") for d in c["dimensions"]))
     expected = expected_members()
     problems = [f"missing cube {c}" for c in sorted(set(expected) - set(found))]
     problems += [f"unexpected cube {c}" for c in sorted(set(found) - set(expected))]
+    problems += [f"{cube} has no primary key" for cube in keyless]
     for cube in sorted(set(expected) & set(found)):
         if found[cube] != expected[cube]:
             problems.append(f"{cube}: measures {sorted(found[cube])} differ from {sorted(expected[cube])}")

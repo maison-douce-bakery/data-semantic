@@ -6,6 +6,7 @@ cubes:
       - name: sale_promotion_id
         sql: '{CUBE}."sale_promotion_id"'
         type: number
+        primary_key: true
       - name: sale_id
         sql: '{CUBE}."sale_id"'
         type: number

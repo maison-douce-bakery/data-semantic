@@ -6,6 +6,7 @@ cubes:
       - name: cash_movement_id
         sql: '{CUBE}."cash_movement_id"'
         type: number
+        primary_key: true
       - name: shift_id
         sql: '{CUBE}."shift_id"'
         type: number

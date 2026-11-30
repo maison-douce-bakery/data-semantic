@@ -6,6 +6,7 @@ cubes:
       - name: simulation_run_id
         sql: '{CUBE}."simulation_run_id"'
         type: number
+        primary_key: true
       - name: run_key
         sql: '{CUBE}."run_key"'
         type: string

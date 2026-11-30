@@ -6,6 +6,7 @@ cubes:
       - name: production_consumption_id
         sql: '{CUBE}."production_consumption_id"'
         type: number
+        primary_key: true
       - name: production_batch_id
         sql: '{CUBE}."production_batch_id"'
         type: number
