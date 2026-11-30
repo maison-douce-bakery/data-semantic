@@ -2,7 +2,7 @@
 """Generate one Cube cube per table from columns.csv and semantics.toml (standard library only).
 
 Every column becomes a dimension and every cube gets a `count` measure. Every cube also gets a primary key, which Cube
-needs to join and to list rows: the first column of an `bakery` (operational) table, or the columns declared under
+needs to join without repeating or dropping rows: the first column of a `bakery` (operational) table, or the columns declared under
 [primary_keys] in semantics.toml, which every other table needs. semantics.toml also adds business measures and joins.
 Refresh columns.csv with:
 

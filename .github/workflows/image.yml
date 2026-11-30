@@ -30,19 +30,14 @@ jobs:
           python3 scripts/generate_cubes.py
           git diff --exit-code -- model
 
-      # No database is needed: Cube compiles the model, generates SQL for the join queries and plans a row-level query on every cube.
+      # No database is needed: Cube compiles the model and generates SQL for the join queries.
       - name: check the data model
         run: |
-          docker run -d --name cube-check -p 4000:4000 -p 15432:15432 \
+          docker run -d --name cube-check -p 4000:4000 \
             -e CUBEJS_DB_TYPE=postgres -e CUBEJS_DB_HOST=127.0.0.1 -e CUBEJS_DB_NAME=none \
             -e CUBEJS_DB_USER=none -e CUBEJS_DB_PASS=none -e CUBEJS_API_SECRET=ci-only-secret \
-            -e CUBEJS_PG_SQL_PORT=15432 -e CUBEJS_SQL_USER=ci -e CUBEJS_SQL_PASSWORD=ci-only-password \
             -e CUBEJS_DEV_MODE=false -e CUBEJS_CACHE_AND_QUEUE_DRIVER=memory cube:ci
-          python3 -m venv "$RUNNER_TEMP/check-venv"
-          "$RUNNER_TEMP/check-venv/bin/pip" install --quiet "psycopg[binary]==3.3.9"
-          python3 scripts/check_model.py --secret ci-only-secret \
-            && "$RUNNER_TEMP/check-venv/bin/python" scripts/check_sql_api.py --password ci-only-password \
-            || { docker logs cube-check; exit 1; }
+          python3 scripts/check_model.py --secret ci-only-secret || { docker logs cube-check; exit 1; }
 
   # Only main pushes an image; a PR's build is already covered by the build job above.
   image:

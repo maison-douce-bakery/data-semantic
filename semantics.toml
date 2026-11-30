@@ -5,8 +5,7 @@
 # status, so every revenue measure carries that filter. Names match the DBHub reports where both exist.
 
 # --- Primary keys -----------------------------------------------------------------------------------------------
-# Cube needs a primary key on every cube to join and to list rows (its SQL API refuses a row-level query without
-# one). The first column of an operational table (schema bakery) is its key, so only the exceptions are listed
+# Cube needs a primary key on every cube to join without repeating or dropping rows. The first column of an operational table (schema bakery) is its key, so only the exceptions are listed
 # for them. Every mart is listed here with its documented grain (the dbt models); a key of several columns becomes
 # the dimension row_key. A new mart without a line here fails the generator.
 
