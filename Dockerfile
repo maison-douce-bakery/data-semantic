@@ -1,3 +1,3 @@
-FROM cubejs/cube:v1.8.35@sha256:00e19f87245dc1936f4bccbeac4827f82fb0b55904536370f21ebc7bbccabb4f
+FROM cubejs/cube:v1.8.37@sha256:2a712423f535ce0330ad263090b6d0559738674d7dc84c05130c7f54c28be359
 
 COPY model /cube/conf/model
